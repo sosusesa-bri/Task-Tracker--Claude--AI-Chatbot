@@ -55,8 +55,10 @@
     'due-desc': 'Due date, latest',
     'priority-desc': 'Priority, highest',
     'priority-asc': 'Priority, lowest',
-    'created-desc': 'Created, newest',
-    'created-asc': 'Created, oldest',
+    'created-desc': 'Newest first',
+    'created-asc': 'Oldest first',
+    'az': 'Alphabetical (A-Z)',
+    'za': 'Alphabetical (Z-A)',
   };
 
   // Each view lists only the filters that can change its result.

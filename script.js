@@ -24,7 +24,15 @@
   const DATE_MIN = '2000-01-01';
   const DATE_MAX = '2100-12-31';
 
-  const CATEGORIES = ['Personal', 'Work', 'Study', 'Health', 'Finance', 'Other'];
+  const CATEGORIES = [
+    'Personal',
+    'Work',
+    'Study',
+    'Health',
+    'Finance',
+    'Shopping',
+    'Entertainment',
+    'Other'];
   const PRIORITY = {
     low: { label: 'Low', rank: 1 },
     medium: { label: 'Medium', rank: 2 },
@@ -446,7 +454,12 @@
     const level = el('i', `level level--${task.priority}`);
     level.setAttribute('aria-hidden', 'true');
     priority.append(level, PRIORITY[task.priority].label, el('span', 'sr-only', ' priority'));
-    meta.append(el('span', '', task.category), priority, dateCell(task));
+    const category = el(
+      'span',
+      `task-category category-${task.category.toLowerCase()}`,
+      task.category
+    );
+    meta.append(category, priority, dateCell(task));
 
     const menu = el('button', 'icon-button task__menu');
     menu.type = 'button';

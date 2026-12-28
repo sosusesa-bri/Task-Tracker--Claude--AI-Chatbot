@@ -380,7 +380,7 @@ input[type="search"].field { -webkit-appearance: none; appearance: none; }
 @container workspace (min-width: 760px) {
   .task { grid-template-columns: 44px minmax(0, 1fr) auto 44px; grid-template-areas: "check main meta menu"; padding-bottom: 4px; }
   .task__main { padding-bottom: 10px; }
-  .task__meta { display: grid; grid-template-columns: 76px 76px 128px; gap: 0; margin: 0 0 0 24px; padding-top: 13px; }
+  .task__meta { display: grid; grid-template-columns: 130px 76px 128px; gap: 0; margin: 0 0 0 24px; padding-top: 13px; }
   .task__date { text-align: right; padding-right: 8px; }
 }
 
@@ -497,4 +497,51 @@ input[type="search"].field { -webkit-appearance: none; appearance: none; }
 /* 10 Reduced motion ------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+}
+
+.task-category {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.task-category::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--category-color);
+  flex-shrink: 0;
+}
+
+.category-personal {
+  --category-color: #7c6cf0;
+}
+
+.category-work {
+  --category-color: #2f7fd0;
+}
+
+.category-study {
+  --category-color: #0e9594;
+}
+
+.category-health {
+  --category-color: #4d9f5f;
+}
+
+.category-finance {
+  --category-color: #c08a1e;
+}
+
+.category-shopping {
+  --category-color: #db7093;
+}
+
+.category-entertainment {
+  --category-color: #9333ea;
+}
+
+.category-other {
+  --category-color: #a1a1aa;
 }

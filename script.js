@@ -327,6 +327,11 @@
   const comparePriority = (a, b) => PRIORITY[b.priority].rank - PRIORITY[a.priority].rank;
   const compareNewest = (a, b) => b.createdAt - a.createdAt;
 
+  const byTitle = new Intl.Collator('en', {
+  sensitivity: 'base',
+  numeric: true
+  });
+
   const COMPARE = {
     'completed-desc': (a, b) => b.completedAt - a.completedAt,
     'due-asc': (a, b) => compareDue(a, b, 1) || comparePriority(a, b),
@@ -335,6 +340,8 @@
     'priority-asc': (a, b) => comparePriority(b, a) || compareDue(a, b, 1),
     'created-desc': compareNewest,
     'created-asc': (a, b) => compareNewest(b, a),
+    'az': (a, b) => byTitle.compare(a.title, b.title),
+    'za': (a, b) => byTitle.compare(b.title, a.title),
   };
 
   function visibleTasks() {
